@@ -1,0 +1,2 @@
+# Installs Hanami itself, with the dependencies listed in pyproject.toml.
+.
