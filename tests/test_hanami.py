@@ -182,6 +182,11 @@ class ApprovalTests(unittest.IsolatedAsyncioTestCase):
         await DecisionButton(decision, 1).callback(interaction)
         return interaction
 
+    async def test_tells_the_panel_it_is_running(self):
+        with self.assertLogs("hanami.bot", "INFO") as logs:
+            await self.bot.on_ready()
+        self.assertIn("Server marked as ready", logs.output[-1])
+
     async def test_one_dm_per_commit_and_never_twice(self):
         push = make_push("goose", "goose")
         self.assertEqual(self.bot.receive(push), 2)

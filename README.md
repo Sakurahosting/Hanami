@@ -68,6 +68,9 @@ Use the generic Python egg with Python 3.11 or newer. In the startup settings:
 Upload `.env` in the file manager, with `HOST=0.0.0.0` and `PORT` set to the server's
 allocated port. Point an HTTPS reverse proxy at that port.
 
+The panel shows the bot as running when it prints `Server marked as ready`, so the egg's
+start configuration must have that as its `done` text.
+
 ## GitHub
 
 In the organization's **Settings → Webhooks → Add webhook**:

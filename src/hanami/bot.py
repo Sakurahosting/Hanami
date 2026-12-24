@@ -51,6 +51,8 @@ class Hanami(discord.Client):
 
     async def on_ready(self) -> None:
         log.info("Logged in as %s", self.user)
+        # The Pterodactyl egg waits for this exact text to show the bot as running.
+        log.info("Server marked as ready")
 
     async def close(self) -> None:
         if self._dm_task:
