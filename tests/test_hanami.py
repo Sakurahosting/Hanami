@@ -94,26 +94,35 @@ class StorageTests(unittest.TestCase):
 
 class EmbedTests(unittest.TestCase):
     def test_content(self):
-        box = "```\nAdd petals\n\nPink ones\n```"
-        self.assertEqual(commit_embed(make_commit()).description, box)
-        self.assertTrue(approval_text(make_commit()).endswith(box))
+        embed = commit_embed(make_commit())
+        self.assertEqual(embed.title, "🌸 Add petals")
+        self.assertEqual(embed.description, "```\nPink ones\n```")
+        full_message = "```\nAdd petals\n\nPink ones\n```"
+        self.assertTrue(approval_text(make_commit()).endswith(full_message))
+
+    def test_one_line_message_has_no_code_box(self):
+        embed = commit_embed(make_commit(message="Add petals"))
+        self.assertEqual(embed.title, "🌸 Add petals")
+        self.assertIsNone(embed.description)
 
     def test_message_cannot_break_out_of_the_code_box(self):
         for ticks in range(3, 9):
-            commit = make_commit(message="`" * ticks + " @everyone " + "`" * ticks)
+            fence = "`" * ticks
+            commit = make_commit(message=f"Title\n\n{fence} @everyone {fence}")
             for text in (commit_embed(commit).description, approval_text(commit)):
                 self.assertEqual(text.count("```"), 2)
 
     def test_discord_limits(self):
         for character in "*`":
-            commit = make_commit(message=character * 5000)
+            commit = make_commit(message=character * 5000 + "\n" + character * 5000)
             embed = commit_embed(commit)
+            self.assertLessEqual(len(embed.title), 256)
             self.assertLessEqual(len(embed.description), 4096)
             self.assertLessEqual(len(embed), 6000)
             self.assertLessEqual(len(approval_text(commit)), 2000)
 
     def test_empty_message(self):
-        self.assertIn("(no message)", commit_embed(make_commit(message="")).description)
+        self.assertIn("(no message)", commit_embed(make_commit(message="")).title)
         self.assertIn("(no message)", approval_text(make_commit(message="")))
 
 

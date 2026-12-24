@@ -11,10 +11,12 @@ SAKURA_PINK = 0xFFB7C5
 
 def commit_embed(commit: Commit) -> discord.Embed:
     """The embed for the dev channel, also used as the preview in the DM."""
+    subject, _, body = commit.message.strip().partition("\n")
+    body = body.strip()
     embed = discord.Embed(
-        title="🌸 New commit",
+        title=f"🌸 {_plain(subject, 120) or '(no message)'}",
         url=commit.url,
-        description=_code_box(commit.message, 2000),
+        description=_code_box(body, 2000) if body else None,
         color=SAKURA_PINK,
         timestamp=datetime.fromisoformat(commit.timestamp),
     )
