@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hanami"
 version = "0.1.0"
-description = "Shares approved Git commits in the Sakurahosting dev channel on Discord"
+description = "A self-hosted Discord bot that shares the GitHub commits you approve"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
