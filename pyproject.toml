@@ -7,6 +7,8 @@ name = "hanami"
 version = "0.1.0"
 description = "Shares approved Git commits in the Sakurahosting dev channel on Discord"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "discord.py>=2.7.1,<3",

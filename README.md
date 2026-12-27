@@ -63,7 +63,7 @@ Use the generic Python egg with Python 3.11 or newer. In the startup settings:
 - **Auto Update:** `1`, so a restart picks up the latest code
 - **App py file:** `app.py`
 - **Requirements file:** `requirements.txt`
-- **Git Username** and **Git Access Token:** a GitHub token that can read this repository
+- **Git Username** and **Git Access Token:** only needed if the repository is private
 
 Upload `.env` in the file manager, with `HOST=0.0.0.0` and `PORT` set to the server's
 allocated port. Point an HTTPS reverse proxy at that port.
@@ -92,3 +92,7 @@ settings.
 ```powershell
 .venv\Scripts\python -m unittest discover tests
 ```
+
+## License
+
+[MIT](LICENSE)
